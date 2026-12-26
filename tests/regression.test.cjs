@@ -23,6 +23,19 @@ for (const format of formats) {
     assert.deepEqual(errors, []);
     assert.equal(value, 3);
   });
+  test(format + ": dotted capital I keeps match positions", async () => {
+    const { value, errors } = await run(format, async () => {
+      const ac = await mount({ data: { src: ["\u0130zmir"] }, resultItem: { highlight: true } });
+      const matches = [];
+      for (const query of ["zmir", "izmir", "\u0130zm"]) {
+        ac.start(query); await tick();
+        matches.push(ac.feedback.results[0]?.match);
+      }
+      return matches;
+    });
+    assert.deepEqual(errors, []);
+    assert.deepEqual(value, ["\u0130<mark>zmir</mark>", "<mark>\u0130zmir</mark>", "<mark>\u0130zm</mark>ir"]);
+  });
   for (const cache of [false, true]) for (const kind of ["array", "promise", "async"]) {
     test(format + ": " + kind + " source, cache=" + cache, async () => {
       const { value, errors } = await run(format, async ({ cache, kind }) => {

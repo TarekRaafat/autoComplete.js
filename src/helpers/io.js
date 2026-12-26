@@ -61,7 +61,8 @@ const getQuery = (field) =>
  * @returns {String} - Raw "input" value as a string
  */
 const format = (value, diacritics) => {
-  value = String(value).toLowerCase();
+  // "İ" is the only character that gets longer in lower case, which would shift the match positions
+  value = String(value).replace(/\u0130/g, "i").toLowerCase();
 
   return diacritics
     ? value
