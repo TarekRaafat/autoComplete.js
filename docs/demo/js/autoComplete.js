@@ -157,7 +157,7 @@
     return field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement ? field.value : field.innerHTML;
   };
   var format = function format(value, diacritics) {
-    value = String(value).toLowerCase();
+    value = String(value).replace(/\u0130/g, "i").toLowerCase();
     return diacritics ? value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC") : value;
   };
   var debounce = function debounce(callback, duration) {
